@@ -1,0 +1,17 @@
+spring:
+  codec:
+    max-in-memory-size: 10MB
+
+server:
+  port: 9090
+
+
+download.url: ${DOWNLOAD_URL}
+webclient:
+  max-in-memory-size: 10485760
+
+logging:
+  level:
+    root: INFO
+    org.springframework: INFO
+    de.dgn.demo: DEBUG
