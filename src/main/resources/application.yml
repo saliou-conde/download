@@ -16,3 +16,7 @@ logging:
     root: INFO
     org.springframework: INFO
     de.dgn.demo: DEBUG
+
+external:
+  json:
+    path: ${JSON_PATH:/frontend/src/resources/}
