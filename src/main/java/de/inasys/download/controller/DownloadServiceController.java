@@ -1,6 +1,7 @@
 package de.inasys.download.controller;
 
 import de.inasys.download.entities.BloodpressureResponseDto;
+import de.inasys.download.helper.ExternalJsonService;
 import de.inasys.download.service.DownloadService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,12 +23,21 @@ public class DownloadServiceController {
 
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final DownloadService downloadService;
+    private final ExternalJsonService externalJsonService;
 
     @GetMapping("/bloodpressure/{id}")
     public ResponseEntity<BloodpressureResponseDto> download(@PathVariable("id") String id) {
         log.info("Received request to download blood pressure data");
         var response = downloadService.downloadBloodpressure(id);
         log.info("Successfully downloaded blood pressure data for ID: {}", response.id());
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<BloodpressureResponseDto> readExternalJson(@PathVariable("id") String id) throws IOException {
+        log.info("Received request to read external JSON for ID: {}", id);
+        var response = externalJsonService.readExternalJson(id, BloodpressureResponseDto.class);
+        log.info("Successfully read external JSON for ID: {}", response.id());
         return ResponseEntity.ok(response);
     }
 
